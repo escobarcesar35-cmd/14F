@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti 💖</title>
+    <style>
+        :root {
+            --color-principal: #e63946; 
+            --color-secundario: #ff4d6d; 
+            --fondo-suave: #fff0f3; 
+            --rosa-claro: #ffccd5;
+            --texto-oscuro: #5a181d;
+            --color-oro: #b8860b; 
+        }
+
+        body, html { 
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow: hidden;
+        }
+
+        body { display: flex; justify-content: center; align-items: center; background: #ffffff; transition: background 0.8s ease-in-out; }
+
+        .pantalla-bloqueo-full {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #ffffff; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 700;
+        }
+
+        /* RAMOS DE ROSAS LARGOS A LOS LADOS */
+        .ramo-lateral {
+            position: absolute;
+            font-size: 3.5rem;
+            display: flex;
+            flex-direction: column;
+            z-index: 1001;
+            line-height: 1.2;
+            pointer-events: none;
+        }
+        .ramo-izq { left: 5%; transform: rotate(-10deg); }
+        .ramo-der { right: 5%; transform: rotate(10deg); }
+
+        .San_Valentin {
+            position: relative;
+            width: 85%; max-width: 320px;
+            background: #fff;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            border-radius: 30px; padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 1002; text-align: center;
+        }
+
+        #pantalla-dedicatoria {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--fondo-suave); color: var(--texto-oscuro); display: none;
+            flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 20px; z-index: 600; box-sizing: border-box;
+        }
+
+        .año-grande { font-size: 2.5rem; display: block; margin-bottom: 5px; color: var(--color-principal); font-weight: 800; }
+        .texto-especial { font-size: 1.2rem; font-weight: bold; line-height: 1.5; margin-bottom: 30px; max-width: 85%; }
+
+        .input-pass {
+            padding: 15px; font-size: 24px; width: 130px; text-align: center;
+            border: 3px solid var(--color-secundario); border-radius: 20px;
+            outline: none; color: var(--color-principal); font-weight: bold;
+        }
+
+        .btn-accion {
+            margin-top: 25px; background: var(--color-principal); color: white;
+            padding: 12px 35px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer;
+        }
+
+        .btn-pista-mini {
+            background: none; border: 1px solid var(--color-secundario); color: var(--color-principal);
+            padding: 8px 15px; border-radius: 20px; font-size: 0.8rem; margin-top: 15px; cursor: pointer;
+        }
+
+        .card { 
+            background: white; padding: 30px 20px; border-radius: 30px; 
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1); 
+            text-align: center; width: 85%; max-width: 380px; display: none; z-index: 10;
+        }
+
+        .contador-contenedor { margin-bottom: 25px; padding: 20px; border: 2px solid var(--rosa-claro); border-radius: 25px; background-color: #fff9f0; }
+        .frase-contador { font-size: 1rem; color: var(--color-principal); margin: 5px 0; font-weight: 600; }
+        .reloj-numeros { font-size: 1.9rem; color: var(--color-oro); font-weight: 900; margin: 15px 0; letter-spacing: 1px; display: block; }
+
+        .btn-si { background: var(--color-principal); color: white; width: 100%; padding: 15px; border-radius: 50px; font-weight: bold; border: none; margin-top: 15px; cursor: pointer; }
+        .btn-no { background: #f8f9fa; color: #adb5bd; width: 100%; padding: 15px; border-radius: 50px; font-weight: bold; border: 1px solid #dee2e6; margin-top: 15px; cursor: pointer; position: relative; transition: transform 0.3s ease-out; }
+
+        .mensaje-final-grande { font-size: 1.2rem; color: #444; line-height: 1.6; font-style: italic; font-weight: 500; padding: 10px; text-align: center; }
+
+        .elemento-caida { position: absolute; top: -50px; font-size: 25px; z-index: 150; pointer-events: none; animation: caer linear forwards; }
+        @keyframes caer { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <audio id="miMusica" loop><source src="musica.mp3" type="audio/mpeg"></audio>
+
+    <div id="pantalla-inicio" class="pantalla-bloqueo-full">
+        <div class="ramo-lateral ramo-izq">🌹<br>🌹<br>🌹<br>🌹</div>
+        <div class="San_Valentin">
+            <div style="font-size: 2.5rem; color: var(--color-principal);">❤️</div>
+            <h2 style="color: var(--color-principal); margin: 10px 0;">Feliz San Valentín</h2>
+            <p style="color: #888; margin-bottom: 20px;">Un detalle especial para ti</p>
+            <button class="btn-accion" onclick="comenzar()">Ver sorpresa</button>
+        </div>
+        <div class="ramo-lateral ramo-der">🌹<br>🌹<br>🌹<br>🌹</div>
+    </div>
+
+    <div id="bloqueo-1" class="pantalla-bloqueo-full" style="display:none;">
+        <div style="font-size: 60px; margin-bottom: 20px;">🌹</div>
+        <p style="color: #666; margin-bottom: 20px;">Descifra este código:</p>
+        <input type="number" id="pass1" class="input-pass" placeholder="••••">
+        <button class="btn-accion" onclick="verificarClave1()">Desbloquear</button>
+        <button class="btn-pista-mini" onclick="alert('✉️ El secreto está guardado entre letras y papel... busca en la carta.')">¿Pista? ✨</button>
+    </div>
+
+    <div id="pantalla-dedicatoria">
+        <div style="font-size: 50px; margin-bottom: 10px;">💖</div>
+        <div class="texto-especial">
+            <span class="año-grande">2007</span>
+            fue el año en el que naciste, <br>
+            y la vida tiene otro sentido desde que estás en ella. ❤️
+        </div>
+        <button class="btn-accion" onclick="iniciarCarga1()">Continuar</button>
+    </div>
+
+    <div id="carga-uno" style="display:none; flex-direction:column; align-items:center;">
+        <p style="color: var(--color-principal); font-weight: bold;">Preparando algo mágico...</p>
+        <div style="width: 250px; height: 12px; background: #eee; border-radius: 20px; overflow: hidden; margin-top: 20px;">
+            <div id="progreso1" style="width: 0%; height: 100%; background: var(--color-principal);"></div>
+        </div>
+    </div>
+
+    <div id="pre-pregunta" class="card">
+        <p>¿Te gustaron las flores?</p>
+        <button class="btn-si" onclick="mostrarMensajeCariño()">¡Sí, me encantaron! 😍</button>
+        <button id="btn-no" class="btn-no" onmouseover="moverBotonCerca()">No mucho... ☹️</button>
+    </div>
+
+    <div id="mensaje-cariño" class="card">
+        <div style="font-size: 50px; margin-bottom: 15px;">😊</div>
+        <p>Me alegro mucho que te gustaran, lo hice con mucho cariño para ti. ❤️</p>
+        <button class="btn-si" onclick="saltarContador()">Continuar</button>
+    </div>
+
+    <div id="pantalla-contador" class="card">
+        <div style="font-size: 40px; margin-bottom: 10px;">✨</div>
+        <div class="contador-contenedor">
+            <div class="frase-contador">Ya van...</div>
+            <div id="reloj" class="reloj-numeros"></div>
+            <div class="frase-contador">desde que te vi por primera vez...</div>
+            <div class="frase-contador" style="font-style: italic;">y lo recuerdo como si fuera ayer.</div>
+        </div>
+        <button class="btn-si" onclick="mostrarFinal()">Continuar</button>
+    </div>
+
+    <div id="exito-card" class="card">
+        <div style="font-size: 50px; margin-bottom: 20px;">❤️</div>
+        <div class="mensaje-final-grande">
+            Qué bueno que hayas llegado hasta el final, espero haberte alegrado y sacado una sonrisa con este detalle. <br><br>
+            <strong>Eres muy valiosa</strong>, ten eso siempre presente. Nunca dejes que alguien te haga creer que vales menos o que mereces menos. ✨
+        </div>
+    </div>
+
+    <script>
+        const musica = document.getElementById('miMusica');
+        const fechaInicio = new Date('2025-12-06T00:00:00'); 
+        let lluviaActiva = false;
+
+        function comenzar() {
+            document.getElementById('pantalla-inicio').style.display = 'none';
+            document.getElementById('bloqueo-1').style.display = 'flex';
+        }
+
+        function verificarClave1() {
+            if(document.getElementById('pass1').value === "2007") {
+                document.getElementById('bloqueo-1').style.display = 'none';
+                document.getElementById('pantalla-dedicatoria').style.display = 'flex';
+            } else { alert("Código incorrecto 🌹"); }
+        }
+
+        function iniciarCarga1() {
+            document.getElementById('pantalla-dedicatoria').style.display = 'none';
+            document.getElementById('carga-uno').style.display = 'flex';
+            let b = document.getElementById('progreso1'), a = 0;
+            let i = setInterval(() => {
+                if (a >= 100) { 
+                    clearInterval(i); 
+                    document.getElementById('carga-uno').style.display = 'none';
+                    document.getElementById('pre-pregunta').style.display = 'block';
+                    document.body.style.background = "var(--fondo-suave)";
+                    musica.play().catch(() => {});
+                } else { a++; b.style.width = a + '%'; }
+            }, 40);
+        }
+
+        function moverBotonCerca() {
+            const btn = document.getElementById('btn-no');
+            const movX = (Math.random() * 200) - 100;
+            const movY = (Math.random() * 200) - 100;
+            btn.style.transform = `translate(${movX}px, ${movY}px)`;
+        }
+
+        function mostrarMensajeCariño() {
+            lluviaActiva = true;
+            document.getElementById('pre-pregunta').style.display = 'none';
+            document.getElementById('mensaje-cariño').style.display = 'block';
+        }
+
+        // AQUÍ SE SALTA EL BLOQUEO 2 DIRECTAMENTE AL CONTADOR
+        function saltarContador() {
+            document.getElementById('mensaje-cariño').style.display = 'none';
+            document.getElementById('pantalla-contador').style.display = 'block';
+            document.body.style.background = "var(--fondo-suave)";
+            setInterval(actualizarContador, 1000);
+        }
+
+        function mostrarFinal() {
+            document.getElementById('pantalla-contador').style.display = 'none';
+            document.getElementById('exito-card').style.display = 'block';
+        }
+
+        function actualizarContador() {
+            const ahora = new Date(), dif = ahora - fechaInicio;
+            const d = Math.floor(dif / (1000*60*60*24));
+            const h = Math.floor((dif % (1000*60*60*24)) / (1000*60*60));
+            const m = Math.floor((dif % (1000*60*60)) / (1000*60));
+            const s = Math.floor((dif % (1000*60)) / 1000);
+            document.getElementById('reloj').innerHTML = `${d}d ${h}h ${m}m ${s}s`;
+        }
+
+        setInterval(() => {
+            if (lluviaActiva) {
+                const e = document.createElement('div');
+                e.className = 'elemento-caida';
+                e.innerHTML = Math.random() > 0.5 ? '❤️' : '🌹';
+                e.style.left = Math.random() * 100 + "vw";
+                e.style.animationDuration = (Math.random() * 2 + 3) + "s";
+                document.body.appendChild(e);
+                setTimeout(() => e.remove(), 5000);
+            }
+        }, 400);
+    </script>
+</body>
+</html>
